@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.45" r="0.72">
+      <stop offset="0" stop-color="#241B52"/>
+      <stop offset="1" stop-color="#0E0B26"/>
+    </radialGradient>
+    <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="150" y1="110" x2="370" y2="420">
+      <stop offset="0" stop-color="#5FDAFF"/>
+      <stop offset="1" stop-color="#8C78FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <!-- shield -->
+  <path d="M256 100 C298 122 340 132 378 136 C390 137 398 146 398 158 V250 C398 338 340 392 256 420 C172 392 114 338 114 250 V158 C114 146 122 137 134 136 C172 132 214 122 256 100 Z" fill="url(#g)"/>
+  <!-- flame cut out in the background colour, like the check mark in the reference -->
+  <g transform="translate(0 0)"><path d="M256 152 C300 196 330 232 330 290 C330 334 296 364 256 364 C216 364 182 334 182 290 C182 256 198 230 220 210 C220 240 230 258 248 262 C240 222 240 186 256 152 Z" fill="#14102F"/><path d="M256 274 C272 290 286 302 286 320 C286 337 272 348 256 348 C240 348 226 337 226 320 C226 304 240 292 256 274 Z" fill="url(#g)"/></g>
+</svg>
