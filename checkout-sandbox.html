@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Checkout (sandbox) — Firewall For Seaman</title>
+  <meta name="theme-color" content="#0b0f15">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .sandbox-banner { background: rgba(255, 176, 32, 0.12); border: 1px solid rgba(255, 176, 32, 0.45); color: #ffd27a; border-radius: 16px; padding: 14px 18px; margin: 24px 0 28px; font-size: 15px; }
+    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+    .plans .card { display: flex; flex-direction: column; gap: 10px; }
+    .plans .price { font-size: 30px; font-weight: 800; }
+    #result { margin-top: 24px; }
+    #result .card { border-color: rgba(49, 196, 141, 0.6); }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/logo-512.png" alt="" width="34" height="34">Firewall For Seaman</a>
+    <a class="btn" href="index.html" style="margin-left:auto">Back to site</a>
+  </div>
+</header>
+
+<main class="legal">
+  <div class="wrap">
+    <h1>Checkout test</h1>
+    <div class="sandbox-banner">
+      <strong>Sandbox — no real money.</strong> This page talks to Paddle's test environment.
+      Pay with the test card <strong>4242 4242 4242 4242</strong>, any future expiry date and CVC <strong>100</strong>.
+    </div>
+
+    <div class="plans">
+      <div class="card"><h3>1 month</h3><div class="price">$3.99</div><button class="btn btn-primary" data-price="pri_01m8ms4hghkenjtwkfw8zd338x">Buy</button></div>
+      <div class="card"><h3>4 months</h3><div class="price">$7.99</div><button class="btn btn-primary" data-price="pri_01m8ms4hq7mrjjknqgm7hw5rxs">Buy</button></div>
+      <div class="card"><h3>6 months</h3><div class="price">$9.99</div><button class="btn btn-primary" data-price="pri_01m8ms4hy26ea2w083jghv3wtn">Buy</button></div>
+      <div class="card"><h3>12 months</h3><div class="price">$14.99</div><button class="btn btn-primary" data-price="pri_01m8ms4j40yd78pf0fzs5fdasc">Buy</button></div>
+      <div class="card"><h3>Lifetime</h3><div class="price">$29.99</div><button class="btn btn-primary" data-price="pri_01m8ms4ja8wkztakaez4t7grc9">Buy</button></div>
+    </div>
+
+    <div id="result"></div>
+  </div>
+</main>
+
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script>
+  // Sandbox only: the client-side token is public by design. Paddle.js also opens a checkout
+  // automatically when this page is loaded with ?_ptxn=txn_… (the default payment link flow).
+  Paddle.Environment.set('sandbox');
+  Paddle.Initialize({
+    token: 'test_626adfad81a4b5c0d91f380fbaf',
+    checkout: { settings: { displayMode: 'overlay', theme: 'dark', locale: 'en' } },
+    eventCallback: function (e) {
+      if (e.name === 'checkout.completed') {
+        var d = e.data || {};
+        var box = document.getElementById('result');
+        box.innerHTML = '';
+        var card = document.createElement('div');
+        card.className = 'card';
+        card.textContent = 'Payment completed (sandbox). Transaction: ' + (d.transaction_id || '—') +
+          (d.customer && d.customer.email ? ' · ' + d.customer.email : '');
+        box.appendChild(card);
+      }
+    }
+  });
+  document.querySelectorAll('[data-price]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      Paddle.Checkout.open({ items: [{ priceId: b.getAttribute('data-price'), quantity: 1 }] });
+    });
+  });
+</script>
+</body>
+</html>
