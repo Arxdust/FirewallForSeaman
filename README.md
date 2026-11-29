@@ -2,7 +2,7 @@
 
 Website of **Firewall For Seaman** — an Android firewall for seafarers: block apps on Wi-Fi or mobile data, limit speed, set data quotas, block domains and trackers, and see where every megabyte goes. No root, everything runs on the phone.
 
-**Site:** https://arxdust.github.io/FirewallForSeaman/
+**Site:** https://firewallforseaman.download/
 
 | Page | File |
 |---|---|
@@ -13,6 +13,6 @@ Website of **Firewall For Seaman** — an Android firewall for seafarers: block 
 
 Static HTML/CSS, no build step and no third-party scripts. Served by GitHub Pages from the `main` branch root.
 
-Support: Telegram [@SeafarerDOC_Support](https://t.me/SeafarerDOC_Support)
+Support: [support@firewallforseaman.download](mailto:support@firewallforseaman.download) · Telegram [@SeafarerDOC_Support](https://t.me/SeafarerDOC_Support)
 
 © 2026 DOC. Inter font © The Inter Project Authors, SIL Open Font License ([`assets/fonts/Inter-LICENSE.txt`](assets/fonts/Inter-LICENSE.txt)).
