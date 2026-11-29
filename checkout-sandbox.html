@@ -50,28 +50,75 @@
 <script>
   // Sandbox only: the client-side token is public by design. Paddle.js also opens a checkout
   // automatically when this page is loaded with ?_ptxn=txn_… (the default payment link flow).
+  // Opened from the app: ?price=pri_…&install=<app install id> → the checkout opens right away and
+  // the install id travels with the order, so the app picks the license up by itself.
+  var LICENSE_API = 'https://api.firewallforseaman.download';
+  var params = new URLSearchParams(location.search);
+  var installId = /^[A-Za-z0-9-]{16,64}$/.test(params.get('install') || '') ? params.get('install') : null;
+  var box = document.getElementById('result');
+
+  function show(lines) {
+    box.innerHTML = '';
+    var card = document.createElement('div');
+    card.className = 'card';
+    lines.forEach(function (l) {
+      var p = document.createElement('p');
+      if (l.key) {
+        p.style.cssText = 'font-size:22px;font-weight:800;letter-spacing:0.04em;margin:10px 0;user-select:all';
+        p.textContent = l.key;
+      } else {
+        p.textContent = l;
+      }
+      card.appendChild(p);
+    });
+    box.appendChild(card);
+  }
+
+  // The license is created when Paddle's webhook reaches our server — usually within seconds.
+  function waitForKey(txn, tries) {
+    fetch(LICENSE_API + '/license/by-transaction/' + encodeURIComponent(txn))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (lic) {
+        if (lic && lic.key) {
+          show([
+            'Payment completed. Your license key:',
+            { key: lic.key },
+            installId
+              ? 'Go back to the app — it activates by itself. Keep the key to install the app on another phone.'
+              : 'Open the app → Settings → License and enter this key. You can use it on up to 3 phones.',
+          ]);
+        } else if (tries > 0) {
+          setTimeout(function () { waitForKey(txn, tries - 1); }, 2000);
+        } else {
+          show(['Payment completed. Your license key is on its way — if it does not appear here, write to support@firewallforseaman.download with this number: ' + txn]);
+        }
+      })
+      .catch(function () { if (tries > 0) setTimeout(function () { waitForKey(txn, tries - 1); }, 2000); });
+  }
+
+  function openCheckout(priceId) {
+    var opts = { items: [{ priceId: priceId, quantity: 1 }] };
+    if (installId) opts.customData = { install_id: installId };
+    Paddle.Checkout.open(opts);
+  }
+
   Paddle.Environment.set('sandbox');
   Paddle.Initialize({
     token: 'test_626adfad81a4b5c0d91f380fbaf',
     checkout: { settings: { displayMode: 'overlay', theme: 'dark', locale: 'en' } },
     eventCallback: function (e) {
       if (e.name === 'checkout.completed') {
-        var d = e.data || {};
-        var box = document.getElementById('result');
-        box.innerHTML = '';
-        var card = document.createElement('div');
-        card.className = 'card';
-        card.textContent = 'Payment completed (sandbox). Transaction: ' + (d.transaction_id || '—') +
-          (d.customer && d.customer.email ? ' · ' + d.customer.email : '');
-        box.appendChild(card);
+        var txn = (e.data || {}).transaction_id;
+        show(['Payment completed. Getting your license key…']);
+        if (txn) waitForKey(txn, 30);
       }
     }
   });
   document.querySelectorAll('[data-price]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      Paddle.Checkout.open({ items: [{ priceId: b.getAttribute('data-price'), quantity: 1 }] });
-    });
+    b.addEventListener('click', function () { openCheckout(b.getAttribute('data-price')); });
   });
+  var pre = params.get('price');
+  if (pre && /^pri_[a-z0-9]+$/.test(pre)) openCheckout(pre);
 </script>
 </body>
 </html>
