@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.seafarerdoc.firewallforseaman",
+      "sha256_cert_fingerprints": [
+        "98:DC:76:91:EF:F5:05:39:1B:0C:81:D9:EC:D5:B1:CB:65:68:7A:6E:62:4C:3B:98:FA:35:72:AD:DD:8B:1B:AB"
+      ]
+    }
+  }
+]
