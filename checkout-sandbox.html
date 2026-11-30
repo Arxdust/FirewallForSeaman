@@ -76,12 +76,9 @@
 
     <section id="plans">
       <h1>Choose a plan</h1>
+      <!-- Testing: only the 1-day plan is sold; the other plans come back for the launch. -->
       <div class="plans">
-        <div class="card"><h3>1 month</h3><div class="price">$3.99</div><button class="btn btn-primary" data-price="pri_01m8ms4hghkenjtwkfw8zd338x">Buy</button></div>
-        <div class="card"><h3>4 months</h3><div class="price">$7.99</div><button class="btn btn-primary" data-price="pri_01m8ms4hq7mrjjknqgm7hw5rxs">Buy</button></div>
-        <div class="card"><h3>6 months</h3><div class="price">$9.99</div><button class="btn btn-primary" data-price="pri_01m8ms4hy26ea2w083jghv3wtn">Buy</button></div>
-        <div class="card"><h3>12 months</h3><div class="price">$14.99</div><button class="btn btn-primary" data-price="pri_01m8ms4j40yd78pf0fzs5fdasc">Buy</button></div>
-        <div class="card"><h3>Lifetime</h3><div class="price">$29.99</div><button class="btn btn-primary" data-price="pri_01m8ms4ja8wkztakaez4t7grc9">Buy</button></div>
+        <div class="card"><h3>1 day · test</h3><div class="price">$0.99</div><button class="btn btn-primary" data-price="pri_01m8nzfmvx1g9fzg19dbmffawk">Buy</button></div>
       </div>
     </section>
 
@@ -130,6 +127,7 @@
   var LICENSE_API = 'https://api.firewallforseaman.download';
   var APP_RETURN = 'intent://paid#Intent;scheme=firewallforseaman;package=com.seafarerdoc.firewallforseaman;end';
   var PLANS = {
+    pri_01m8nzfmvx1g9fzg19dbmffawk: { name: '1 day', price: '$0.99', months: 0, days: 1 },
     pri_01m8ms4hghkenjtwkfw8zd338x: { name: '1 month', price: '$3.99', months: 1 },
     pri_01m8ms4hq7mrjjknqgm7hw5rxs: { name: '4 months', price: '$7.99', months: 4 },
     pri_01m8ms4hy26ea2w083jghv3wtn: { name: '6 months', price: '$9.99', months: 6 },
@@ -155,7 +153,8 @@
   function showPlan(p) {
     plan = p;
     $('plan-name').textContent = p.name;
-    $('plan-note').textContent = p.months ? 'Premium · one-time, no auto-renewal' : 'Premium · one-time, yours forever';
+    $('plan-note').textContent = p.days ? 'Premium for 24 hours · test purchase'
+      : p.months ? 'Premium · one-time, no auto-renewal' : 'Premium · one-time, yours forever';
     $('plan-price').textContent = p.price;
   }
 
