@@ -85,7 +85,7 @@
             { key: lic.key },
             installId
               ? 'The app is opening with your license. If it does not, tap ✕ at the top to close this window. Keep the key for another phone.'
-              : 'Open the app → Settings → License and enter this key. You can use it on up to 3 phones.',
+              : 'Open the app → Settings → License and enter this key. The key works on one phone at a time.',
           ]);
         } else if (tries > 0) {
           setTimeout(function () { waitForKey(txn, tries - 1); }, 2000);
