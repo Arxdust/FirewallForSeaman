@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Checkout — Firewall For Seaman</title>
+  <meta name="theme-color" content="#0b0f15">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .co { max-width: 680px; padding-top: 18px; padding-bottom: 48px; }
+    .co section { padding: 0; }
+    .co h1 { font-size: 26px; font-weight: 800; margin: 6px 0 16px; }
+    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+    .plans .card { display: flex; flex-direction: column; gap: 10px; }
+    .plans .price { font-size: 30px; font-weight: 800; }
+    [hidden] { display: none !important; }
+
+    /* Order summary above the payment form. */
+    .summary { padding: 18px 18px 14px; }
+    .summary .top { display: flex; align-items: center; gap: 14px; }
+    .summary .logo { width: 48px; height: 48px; border-radius: 13px; flex: none; box-shadow: 0 0 26px rgba(140, 120, 255, 0.35); }
+    .summary .what { flex: 1; min-width: 0; }
+    .summary .plan { font-size: 18px; font-weight: 800; }
+    .summary .note { color: var(--dim); font-size: 13px; margin-top: 2px; }
+    .summary .amount { font-size: 22px; font-weight: 800; white-space: nowrap; }
+    .totals { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 14px; color: var(--dim); }
+    .totals div { display: flex; justify-content: space-between; padding: 3px 0; }
+    .totals .grand { color: var(--text); font-weight: 700; font-size: 15px; }
+    .totals .hint { display: block; color: var(--faint); font-size: 12.5px; }
+    .change { background: none; border: 0; color: var(--cyan); font: inherit; font-size: 13px; padding: 0; cursor: pointer; margin-top: 10px; }
+    .checkout-container { margin: 14px -8px 0; min-height: 420px; }
+    .pay-fine { color: var(--faint); font-size: 12.5px; text-align: center; margin-top: 8px; }
+
+    /* "Payment completed" — a window in the middle of the screen. */
+    .modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px; background: rgba(4, 7, 11, 0.74); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); opacity: 0; transition: opacity .25s ease; }
+    .modal.show { opacity: 1; }
+    .sheet { width: min(420px, 100%); text-align: center; padding: 30px 22px 22px; border-radius: 26px; border: 1px solid var(--border); background: linear-gradient(180deg, var(--card-2), var(--card)); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 70px rgba(49, 196, 141, 0.12); transform: translateY(14px) scale(.97); transition: transform .3s cubic-bezier(.2, .9, .3, 1.2); }
+    .modal.show .sheet { transform: none; }
+    .tick { width: 84px; height: 84px; margin: 0 auto 14px; }
+    .tick circle { fill: rgba(49, 196, 141, 0.12); stroke: var(--ok); stroke-width: 3; stroke-dasharray: 240; stroke-dashoffset: 240; animation: draw .6s ease-out forwards; }
+    .tick path { fill: none; stroke: var(--ok); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 60; stroke-dashoffset: 60; animation: draw .35s .45s ease-out forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    .sheet h2 { font-size: 24px; font-weight: 800; }
+    .sheet .sub { color: var(--dim); margin-top: 6px; }
+    .state { display: flex; align-items: center; justify-content: center; gap: 9px; margin: 18px 0 4px; font-size: 14px; color: var(--dim); min-height: 22px; }
+    .state.ok { color: var(--ok); }
+    .spin { width: 15px; height: 15px; border-radius: 50%; border: 2px solid rgba(148, 163, 180, 0.35); border-top-color: var(--cyan); animation: rot .8s linear infinite; flex: none; }
+    @keyframes rot { to { transform: rotate(360deg); } }
+    .qrbox { margin: 14px auto 4px; width: 204px; padding: 12px; border-radius: 18px; background: #fff; }
+    .qrbox img { display: block; width: 180px; height: 180px; }
+    .sheet .btn { width: 100%; margin-top: 16px; }
+    .bar { height: 4px; border-radius: 4px; background: rgba(148, 163, 180, 0.18); overflow: hidden; margin-top: 12px; }
+    .bar i { display: block; height: 100%; width: 100%; background: var(--grad); transform-origin: left; }
+    .bar.run i { animation: shrink 10s linear forwards; }
+    @keyframes shrink { to { transform: scaleX(0); } }
+    .sheet .small { color: var(--faint); font-size: 12.5px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/logo-512.png" alt="" width="34" height="34">Firewall For Seaman</a>
+    <a id="back" class="btn" href="index.html" style="margin-left:auto">Back to site</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap co">
+
+    <section id="plans">
+      <h1>Choose a plan</h1>
+      <div class="plans">
+        <div class="card"><h3>1 month</h3><div class="price">$3.99</div><button class="btn btn-primary" data-price="pri_01m8pgwnvfgnmgfgyxxwbm05bk">Buy</button></div>
+        <div class="card"><h3>4 months</h3><div class="price">$7.99</div><button class="btn btn-primary" data-price="pri_01m8pgwnpavg12kmw041xmty5c">Buy</button></div>
+        <div class="card"><h3>6 months</h3><div class="price">$9.99</div><button class="btn btn-primary" data-price="pri_01m8pgwngzsgp8t3hec7fa8y5t">Buy</button></div>
+        <div class="card"><h3>12 months</h3><div class="price">$14.99</div><button class="btn btn-primary" data-price="pri_01m8pgwnbzp2gcskdwyke4s56b">Buy</button></div>
+        <div class="card"><h3>Lifetime</h3><div class="price">$29.99</div><button class="btn btn-primary" data-price="pri_01m8pgwn5vk3j2p8620ztmfrxf">Buy</button></div>
+      </div>
+    </section>
+
+    <section id="pay" hidden>
+      <div class="card summary">
+        <div class="top">
+          <img class="logo" src="assets/img/logo-512.png" alt="">
+          <div class="what">
+            <div class="plan" id="plan-name">Premium</div>
+            <div class="note" id="plan-note">Premium · one-time payment</div>
+          </div>
+          <div class="amount" id="plan-price"></div>
+        </div>
+        <div class="totals" id="totals">
+          <span class="hint">Taxes (VAT/GST) depend on your country and are shown once you enter it.</span>
+        </div>
+        <button class="change" id="change" type="button" hidden>Change plan</button>
+      </div>
+      <div class="checkout-container"></div>
+      <p class="pay-fine">Full refund within 14 days — <a href="refund.html">Refund Policy</a>.</p>
+    </section>
+  </div>
+</main>
+
+<div class="modal" id="done" role="dialog" aria-modal="true" aria-labelledby="done-title" hidden>
+  <div class="sheet">
+    <svg class="tick" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38"/><path d="M27 43 l10 10 l20 -22"/></svg>
+    <h2 id="done-title">Payment completed</h2>
+    <p class="sub" id="done-sub">Thank you!</p>
+    <div class="state" id="done-state"><span class="spin"></span><span>Activating your license…</span></div>
+    <div class="qrbox" id="done-qr" hidden><img id="done-qr-img" alt="QR code that activates the license" width="180" height="180"></div>
+    <p class="small" id="done-help" hidden></p>
+    <button class="btn btn-primary btn-lg" id="done-btn" type="button">Return to the app</button>
+    <div class="bar" id="done-bar" hidden><i></i></div>
+    <p class="small" id="done-count" hidden></p>
+  </div>
+</div>
+
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script>
+  // Live Paddle account (test purchases go through checkout-sandbox.html). The client-side token
+  // is public by design. Paddle.js also opens a checkout
+  // automatically when this page is loaded with ?_ptxn=txn_… (the default payment link flow).
+  // Opened from the app (in-app browser window): ?price=pri_…&install=<purchase ref> → the payment
+  // form opens right away and the ref travels with the order, so the app picks the license up by
+  // itself. After paying, a countdown sends the buyer back to the app, which closes this window.
+  var LICENSE_API = 'https://api.firewallforseaman.download';
+  var APP_RETURN = 'intent://paid#Intent;scheme=firewallforseaman;package=com.seafarerdoc.firewallforseaman;end';
+  var PLANS = {
+    pri_01m8pgwnvfgnmgfgyxxwbm05bk: { name: '1 month', price: '$3.99', months: 1 },
+    pri_01m8pgwnpavg12kmw041xmty5c: { name: '4 months', price: '$7.99', months: 4 },
+    pri_01m8pgwngzsgp8t3hec7fa8y5t: { name: '6 months', price: '$9.99', months: 6 },
+    pri_01m8pgwnbzp2gcskdwyke4s56b: { name: '12 months', price: '$14.99', months: 12 },
+    pri_01m8pgwn5vk3j2p8620ztmfrxf: { name: 'Lifetime', price: '$29.99', months: 0 }
+  };
+  var params = new URLSearchParams(location.search);
+  var installId = /^[A-Za-z0-9-]{16,64}$/.test(params.get('install') || '') ? params.get('install') : null;
+  var fromApp = !!installId;
+  var $ = function (id) { return document.getElementById(id); };
+  var plan = null;
+  var completed = false;
+
+  if (fromApp) $('back').hidden = true; // leaving the checkout inside the app window makes no sense
+
+  function money(v, cur) {
+    var n = Number(v);
+    if (!isFinite(n)) return '';
+    try { return new Intl.NumberFormat('en', { style: 'currency', currency: cur || 'USD' }).format(n); }
+    catch (e) { return n.toFixed(2) + ' ' + (cur || ''); }
+  }
+
+  function showPlan(p) {
+    plan = p;
+    $('plan-name').textContent = p.name;
+    $('plan-note').textContent = p.days ? 'Premium for 24 hours · test purchase'
+      : p.months ? 'Premium · one-time, no auto-renewal' : 'Premium · one-time, yours forever';
+    $('plan-price').textContent = p.price;
+  }
+
+  // Paddle sends the real totals for the buyer's country (tax included or added).
+  function showTotals(d) {
+    if (!d || !d.totals) return;
+    var t = d.totals, cur = d.currency_code;
+    if (!plan && d.items && d.items[0]) {
+      $('plan-name').textContent = d.items[0].price_name || (d.items[0].product || {}).name || 'Premium';
+    }
+    $('plan-price').textContent = money(t.total, cur);
+    var box = $('totals');
+    box.innerHTML = '';
+    [['Subtotal', t.subtotal], ['Tax', t.tax], ['Total', t.total]].forEach(function (row, i) {
+      var div = document.createElement('div');
+      if (i === 2) div.className = 'grand';
+      var a = document.createElement('span'); a.textContent = row[0];
+      var b = document.createElement('span'); b.textContent = money(row[1], cur);
+      div.appendChild(a); div.appendChild(b);
+      box.appendChild(div);
+    });
+  }
+
+  function openCheckout(priceId) {
+    if (PLANS[priceId]) showPlan(PLANS[priceId]);
+    $('plans').hidden = true;
+    $('pay').hidden = false;
+    $('change').hidden = fromApp;
+    var opts = { items: [{ priceId: priceId, quantity: 1 }] };
+    if (installId) opts.customData = { install_id: installId };
+    Paddle.Checkout.open(opts);
+    window.scrollTo(0, 0);
+  }
+
+  // ------------------------------------------------------------------ after paying
+
+  function setState(text, ok) {
+    var s = $('done-state');
+    s.className = 'state' + (ok ? ' ok' : '');
+    s.innerHTML = '';
+    var icon = document.createElement('span');
+    if (ok) icon.textContent = '✓'; else icon.className = 'spin';
+    var label = document.createElement('span');
+    label.textContent = text;
+    s.appendChild(icon); s.appendChild(label);
+  }
+
+  function backToApp() {
+    location.href = APP_RETURN;
+    // Still here a moment later: the browser did not switch to the app by itself.
+    setTimeout(function () {
+      if (document.visibilityState === 'visible') {
+        $('done-count').hidden = false;
+        $('done-count').textContent = 'Tap “Return to the app”, or ✕ at the top of the screen.';
+      }
+    }, 1500);
+  }
+
+  function showDone() {
+    var m = $('done');
+    m.hidden = false;
+    requestAnimationFrame(function () { m.classList.add('show'); });
+    $('done-sub').textContent = plan ? 'Premium · ' + plan.name + ' — thank you!' : 'Thank you!';
+    if (fromApp) {
+      setState('Activating the app…');
+      $('done-btn').textContent = 'Return to the app';
+      $('done-btn').onclick = backToApp;
+      $('done-bar').hidden = false;
+      $('done-count').hidden = false;
+      requestAnimationFrame(function () { $('done-bar').classList.add('run'); });
+      var left = 10;
+      var tick = function () {
+        if (left <= 0) { $('done-count').textContent = 'Returning to the app…'; backToApp(); return; }
+        $('done-count').textContent = 'Returning to the app in ' + left + ' s';
+        left--;
+        setTimeout(tick, 1000);
+      };
+      tick();
+    } else {
+      setState('Getting your license ready…');
+      $('done-btn').textContent = 'Close';
+      $('done-btn').onclick = function () {
+        $('done').classList.remove('show');
+        setTimeout(function () { $('done').hidden = true; }, 250);
+      };
+    }
+  }
+
+  // The license is created when Paddle's webhook reaches our server — usually within seconds.
+  function waitForKey(txn, tries) {
+    fetch(LICENSE_API + '/license/by-transaction/' + encodeURIComponent(txn))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (lic) {
+        if (lic && lic.token) {
+          if (fromApp) {
+            setState('License ready', true);
+          } else {
+            // No key to read or type: a QR code for the phone, and a button when this is the phone.
+            setState('License ready', true);
+            $('done-qr-img').src = LICENSE_API + '/qr/' + lic.token + '.png';
+            $('done-qr').hidden = false;
+            $('done-help').hidden = false;
+            $('done-help').textContent = 'Scan it with the camera of the phone with Firewall For Seaman. We also emailed it to you.';
+            if (/Android/i.test(navigator.userAgent) && lic.link) {
+              $('done-btn').textContent = 'Activate on this phone';
+              $('done-btn').onclick = function () { location.href = lic.link; };
+            }
+          }
+        } else if (tries > 0) {
+          setTimeout(function () { waitForKey(txn, tries - 1); }, 2000);
+        } else {
+          setState('Your license is on its way');
+          $('done-help').hidden = false;
+          $('done-help').textContent = 'If it does not arrive, write to support@firewallforseaman.download with this number: ' + txn;
+        }
+      })
+      .catch(function () { if (tries > 0) setTimeout(function () { waitForKey(txn, tries - 1); }, 2000); });
+  }
+
+  // ------------------------------------------------------------------ Paddle
+
+  Paddle.Initialize({
+    token: 'live_9aa3f38de3069cbb411a44c0a23',
+    checkout: {
+      settings: {
+        displayMode: 'inline',
+        variant: 'one-page',
+        theme: 'dark',
+        locale: 'en',
+        frameTarget: 'checkout-container',
+        frameInitialHeight: '450',
+        frameStyle: 'width: 100%; min-width: 312px; background-color: transparent; border: none;'
+      }
+    },
+    eventCallback: function (e) {
+      if (e.data && e.data.totals) showTotals(e.data);
+      if (e.name === 'checkout.completed' && !completed) {
+        completed = true;
+        showDone();
+        var txn = (e.data || {}).transaction_id;
+        if (txn) waitForKey(txn, 30);
+      }
+    }
+  });
+
+  document.querySelectorAll('[data-price]').forEach(function (b) {
+    b.addEventListener('click', function () { openCheckout(b.getAttribute('data-price')); });
+  });
+  $('change').addEventListener('click', function () { location.href = location.pathname; });
+
+  var pre = params.get('price');
+  if (pre && /^pri_[a-z0-9]+$/.test(pre)) {
+    openCheckout(pre);
+  } else if (params.get('_ptxn')) {
+    // Paddle's payment link: Paddle.js opens this transaction in the container by itself.
+    $('plans').hidden = true;
+    $('pay').hidden = false;
+  }
+</script>
+</body>
+</html>
