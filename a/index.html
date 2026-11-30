@@ -34,13 +34,28 @@
   <div class="wrap move">
     <img class="logo" src="../assets/img/logo-512.png" alt="">
 
-    <!-- A code from "Move to a new phone" (QR code on the old phone) or a key from support. -->
+    <!-- The license email or the checkout page (?t=activation token; older emails: ?k=key).
+         Nothing to read or type here: the button hands the link to the app. -->
+    <section id="has-license" class="hidden">
+      <h1>Activate your license</h1>
+      <p>This link opens Firewall For Seaman on this phone and activates your license.</p>
+      <a id="open-license" class="btn btn-primary btn-lg" href="#">Open in the app</a>
+      <div class="card">
+        <strong>No app on this phone yet?</strong>
+        <ol>
+          <li>Install Firewall For Seaman.</li>
+          <li>Open the license email on this phone again and tap <strong>Activate on this phone</strong>, or scan its QR code with the camera.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- A code from "Move to a new phone" (QR code on the old phone). -->
     <section id="has-code" class="hidden">
       <h1>Move your license here</h1>
       <p>This link opens Firewall For Seaman on this phone and moves the license to it.</p>
       <a id="open" class="btn btn-primary btn-lg" href="#">Open in the app</a>
       <div class="card">
-        <p style="margin:0">Nothing happens? Open the app → <strong>Settings → License → Enter license key</strong> and type:</p>
+        <p style="margin:0">Nothing happens? Open the app → <strong>Settings → License → Enter a code</strong> and type:</p>
         <div id="code" class="code"></div>
         <p id="code-note" class="fine" style="text-align:center;margin-top:4px">The code works once, for 10 minutes.</p>
       </div>
@@ -76,21 +91,26 @@
   (function () {
     var q = new URLSearchParams(location.search);
     var m = (q.get('m') || '').toUpperCase().replace(/[^0-9A-Z]/g, '');
+    var t = q.get('t') || '';
     var k = (q.get('k') || '').toUpperCase().replace(/[^0-9A-Z-]/g, '');
     var isCode = /^[2-9A-HJ-NP-Z]{8}$/.test(m);
+    var isToken = /^[A-Za-z0-9_-]{22}$/.test(t);
     var isKey = /^FFS(-[0-9A-Z]{5}){4}$/.test(k);
-    if (!isCode && !isKey) {
-      document.getElementById('no-code').classList.remove('hidden');
-      return;
-    }
-    document.getElementById('has-code').classList.remove('hidden');
-    document.getElementById('code').textContent = isCode ? m.slice(0, 4) + '-' + m.slice(4) : k;
-    if (!isCode) document.getElementById('code-note').textContent = 'This is your license key.';
     // Opens the app through its own link type; without the app the browser comes back to the site.
-    var param = isCode ? 'm=' + m : 'k=' + k;
-    document.getElementById('open').href = 'intent://a?' + param +
-      '#Intent;scheme=firewallforseaman;package=com.seafarerdoc.firewallforseaman;' +
-      'S.browser_fallback_url=' + encodeURIComponent('https://firewallforseaman.download/') + ';end';
+    var intent = function (param) {
+      return 'intent://a?' + param + '#Intent;scheme=firewallforseaman;package=com.seafarerdoc.firewallforseaman;' +
+        'S.browser_fallback_url=' + encodeURIComponent('https://firewallforseaman.download/') + ';end';
+    };
+    if (isToken || isKey) {
+      document.getElementById('has-license').classList.remove('hidden');
+      document.getElementById('open-license').href = intent(isToken ? 't=' + t : 'k=' + k);
+    } else if (isCode) {
+      document.getElementById('has-code').classList.remove('hidden');
+      document.getElementById('code').textContent = m.slice(0, 4) + '-' + m.slice(4);
+      document.getElementById('open').href = intent('m=' + m);
+    } else {
+      document.getElementById('no-code').classList.remove('hidden');
+    }
   })();
 </script>
 </body>

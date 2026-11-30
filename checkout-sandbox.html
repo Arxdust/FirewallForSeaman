@@ -49,7 +49,8 @@
     .state.ok { color: var(--ok); }
     .spin { width: 15px; height: 15px; border-radius: 50%; border: 2px solid rgba(148, 163, 180, 0.35); border-top-color: var(--cyan); animation: rot .8s linear infinite; flex: none; }
     @keyframes rot { to { transform: rotate(360deg); } }
-    .keybox { margin: 14px 0 4px; padding: 12px 10px; border-radius: 14px; border: 1px solid var(--border); background: rgba(11, 15, 21, 0.55); font-size: 15px; font-weight: 800; letter-spacing: .02em; user-select: all; white-space: nowrap; overflow-x: auto; }
+    .qrbox { margin: 14px auto 4px; width: 204px; padding: 12px; border-radius: 18px; background: #fff; }
+    .qrbox img { display: block; width: 180px; height: 180px; }
     .sheet .btn { width: 100%; margin-top: 16px; }
     .bar { height: 4px; border-radius: 4px; background: rgba(148, 163, 180, 0.18); overflow: hidden; margin-top: 12px; }
     .bar i { display: block; height: 100%; width: 100%; background: var(--grad); transform-origin: left; }
@@ -111,7 +112,7 @@
     <h2 id="done-title">Payment completed</h2>
     <p class="sub" id="done-sub">Thank you!</p>
     <div class="state" id="done-state"><span class="spin"></span><span>Activating your license…</span></div>
-    <div class="keybox" id="done-key" hidden></div>
+    <div class="qrbox" id="done-qr" hidden><img id="done-qr-img" alt="QR code that activates the license" width="180" height="180"></div>
     <p class="small" id="done-help" hidden></p>
     <button class="btn btn-primary btn-lg" id="done-btn" type="button">Return to the app</button>
     <div class="bar" id="done-bar" hidden><i></i></div>
@@ -234,7 +235,7 @@
       };
       tick();
     } else {
-      setState('Getting your license key…');
+      setState('Getting your license ready…');
       $('done-btn').textContent = 'Close';
       $('done-btn').onclick = function () {
         $('done').classList.remove('show');
@@ -248,15 +249,20 @@
     fetch(LICENSE_API + '/license/by-transaction/' + encodeURIComponent(txn))
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (lic) {
-        if (lic && lic.key) {
+        if (lic && lic.token) {
           if (fromApp) {
             setState('License ready', true);
           } else {
-            setState('Your license key', true);
-            $('done-key').hidden = false;
-            $('done-key').textContent = lic.key;
+            // No key to read or type: a QR code for the phone, and a button when this is the phone.
+            setState('License ready', true);
+            $('done-qr-img').src = LICENSE_API + '/qr/' + lic.token + '.png';
+            $('done-qr').hidden = false;
             $('done-help').hidden = false;
-            $('done-help').textContent = 'In the app: Settings → License → Enter license key. Lost it? Restore purchase in the app with your email and order number.';
+            $('done-help').textContent = 'Scan it with the camera of the phone with Firewall For Seaman. We also emailed it to you.';
+            if (/Android/i.test(navigator.userAgent) && lic.link) {
+              $('done-btn').textContent = 'Activate on this phone';
+              $('done-btn').onclick = function () { location.href = lic.link; };
+            }
           }
         } else if (tries > 0) {
           setTimeout(function () { waitForKey(txn, tries - 1); }, 2000);
