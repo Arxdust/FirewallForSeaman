@@ -84,7 +84,7 @@
             'Payment completed. Your license key:',
             { key: lic.key },
             installId
-              ? 'Go back to the app — it activates by itself. Keep the key to install the app on another phone.'
+              ? 'The app is opening with your license. If it does not, tap ✕ at the top to close this window. Keep the key for another phone.'
               : 'Open the app → Settings → License and enter this key. You can use it on up to 3 phones.',
           ]);
         } else if (tries > 0) {
@@ -109,7 +109,9 @@
     eventCallback: function (e) {
       if (e.name === 'checkout.completed') {
         var txn = (e.data || {}).transaction_id;
-        show(['Payment completed. Getting your license key…']);
+        show([installId
+          ? 'Payment completed. Activating the app — this window closes by itself in a few seconds…'
+          : 'Payment completed. Getting your license key…']);
         if (txn) waitForKey(txn, 30);
       }
     }
