@@ -73,11 +73,11 @@
     <section id="plans">
       <h1>Choose a plan</h1>
       <div class="plans">
-        <div class="card"><h3>1 month</h3><div class="price">$3.99</div><button class="btn btn-primary" data-price="pri_01m8pgwnvfgnmgfgyxxwbm05bk">Buy</button></div>
-        <div class="card"><h3>4 months</h3><div class="price">$7.99</div><button class="btn btn-primary" data-price="pri_01m8pgwnpavg12kmw041xmty5c">Buy</button></div>
-        <div class="card"><h3>6 months</h3><div class="price">$9.99</div><button class="btn btn-primary" data-price="pri_01m8pgwngzsgp8t3hec7fa8y5t">Buy</button></div>
-        <div class="card"><h3>12 months</h3><div class="price">$14.99</div><button class="btn btn-primary" data-price="pri_01m8pgwnbzp2gcskdwyke4s56b">Buy</button></div>
-        <div class="card"><h3>Lifetime</h3><div class="price">$29.99</div><button class="btn btn-primary" data-price="pri_01m8pgwn5vk3j2p8620ztmfrxf">Buy</button></div>
+        <div class="card"><h3>1 month</h3><div class="price" data-plan="1m" data-show="price">$3.99</div><button class="btn btn-primary" data-plan="1m" data-show="buy" data-price="pri_01m8pgwnvfgnmgfgyxxwbm05bk">Buy</button></div>
+        <div class="card"><h3>4 months</h3><div class="price" data-plan="4m" data-show="price">$7.99</div><button class="btn btn-primary" data-plan="4m" data-show="buy" data-price="pri_01m8pgwnpavg12kmw041xmty5c">Buy</button></div>
+        <div class="card"><h3>6 months</h3><div class="price" data-plan="6m" data-show="price">$9.99</div><button class="btn btn-primary" data-plan="6m" data-show="buy" data-price="pri_01m8pgwngzsgp8t3hec7fa8y5t">Buy</button></div>
+        <div class="card"><h3>12 months</h3><div class="price" data-plan="12m" data-show="price">$14.99</div><button class="btn btn-primary" data-plan="12m" data-show="buy" data-price="pri_01m8pgwnbzp2gcskdwyke4s56b">Buy</button></div>
+        <div class="card"><h3>Lifetime</h3><div class="price" data-plan="lifetime" data-show="price">$29.99</div><button class="btn btn-primary" data-plan="lifetime" data-show="buy" data-price="pri_01m8pgwn5vk3j2p8620ztmfrxf">Buy</button></div>
       </div>
     </section>
 
@@ -117,6 +117,7 @@
 </div>
 
 <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script src="assets/prices.js"></script>
 <script>
   // Live Paddle account. The client-side token is public by design. Paddle.js also opens a checkout
   // automatically when this page is loaded with ?_ptxn=txn_… (the default payment link flow).
@@ -296,6 +297,13 @@
         if (txn) waitForKey(txn, 30);
       }
     }
+  });
+
+  // Plans and prices from Paddle (assets/prices.js): the plan shown beside the checkout follows them.
+  document.addEventListener('ffs:prices', function (e) {
+    e.detail.plans.forEach(function (p) {
+      PLANS[p.priceId] = { name: p.name, price: p.price, months: p.months, days: p.days };
+    });
   });
 
   document.querySelectorAll('[data-price]').forEach(function (b) {
