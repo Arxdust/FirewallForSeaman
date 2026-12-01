@@ -13,6 +13,6 @@ Website of **Firewall For Seaman** — an Android firewall for seafarers: block 
 
 Static HTML/CSS, no build step and no third-party scripts. Served by GitHub Pages from the `main` branch root.
 
-Support: [support@firewallforseaman.download](mailto:support@firewallforseaman.download) · Telegram [@SeafarerDOC_Support](https://t.me/SeafarerDOC_Support)
+Support: [support@firewallforseaman.download](mailto:support@firewallforseaman.download) · Telegram [@FirewallForSeaman](https://t.me/FirewallForSeaman)
 
 © 2026 DOC. Inter font © The Inter Project Authors, SIL Open Font License ([`assets/fonts/Inter-LICENSE.txt`](assets/fonts/Inter-LICENSE.txt)).
