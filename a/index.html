@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
-  <title>Move your license — Firewall For Seaman</title>
+  <title>Your license — Firewall For Seaman</title>
   <meta name="theme-color" content="#0b0f15">
   <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/style.css">
@@ -68,6 +68,20 @@
       </div>
     </section>
 
+    <!-- The QR code of the Windows app: the phone that holds the license activates that PC. -->
+    <section id="has-pc" class="hidden">
+      <h1>Activate your Windows PC</h1>
+      <p>This link opens Firewall For Seaman on this phone. Check the PC name there and confirm — the license then works on that PC too.</p>
+      <a id="open-pc" class="btn btn-primary btn-lg" href="#">Open in the app</a>
+      <div class="card">
+        <strong>Nothing happens?</strong>
+        <ol>
+          <li>Open Firewall For Seaman on the phone that has your license.</li>
+          <li>Go to <strong>Settings → License → Scan QR code</strong> and scan the code on the PC.</li>
+        </ol>
+      </div>
+    </section>
+
     <section id="no-code" class="hidden">
       <h1>Firewall For Seaman</h1>
       <p>This link moves a license to a new phone. On the old phone open <strong>Settings → License → Move to a new phone</strong> and scan the QR code with the new phone's camera.</p>
@@ -93,6 +107,8 @@
     var m = (q.get('m') || '').toUpperCase().replace(/[^0-9A-Z]/g, '');
     var t = q.get('t') || '';
     var k = (q.get('k') || '').toUpperCase().replace(/[^0-9A-Z-]/g, '');
+    var w = q.get('w') || '';
+    var isPc = /^[A-Za-z0-9_-]{22}$/.test(w);
     var isCode = /^[2-9A-HJ-NP-Z]{8}$/.test(m);
     var isToken = /^[A-Za-z0-9_-]{22}$/.test(t);
     var isKey = /^FFS(-[0-9A-Z]{5}){4}$/.test(k);
@@ -101,7 +117,10 @@
       return 'intent://a?' + param + '#Intent;scheme=firewallforseaman;package=com.seafarerdoc.firewallforseaman;' +
         'S.browser_fallback_url=' + encodeURIComponent('https://firewallforseaman.download/') + ';end';
     };
-    if (isToken || isKey) {
+    if (isPc) {
+      document.getElementById('has-pc').classList.remove('hidden');
+      document.getElementById('open-pc').href = intent('w=' + w);
+    } else if (isToken || isKey) {
       document.getElementById('has-license').classList.remove('hidden');
       document.getElementById('open-license').href = intent(isToken ? 't=' + t : 'k=' + k);
     } else if (isCode) {
