@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy (Google Play) — Firewall For Seaman</title>
+  <meta name="description" content="Privacy Policy of the Firewall For Seaman app on Google Play: what stays on your phone, what our license server receives, and how purchases through Google Play are handled.">
+  <meta name="theme-color" content="#0b0f15">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://firewallforseaman.download/privacy-google-play.html">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/logo-512.png" alt="" width="34" height="34">Firewall For Seaman</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <a class="btn" href="index.html">Back to site</a>
+  </div>
+</header>
+
+<main class="legal">
+  <div class="wrap">
+    <h1>Privacy Policy — Google Play version</h1>
+    <p class="updated">Last updated: 7 December 2026</p>
+
+    <p>This Privacy Policy explains how the Firewall For Seaman Android application distributed through Google Play (package name <code>com.seafarerdoc.firewallforseaman</code>, the "App") handles information. The App is developed and published by DOC ("we", "us", "our").</p>
+
+    <div class="box">
+      <p><strong>In short:</strong> the App filters internet traffic on your phone. Your traffic, browsing history, list of installed apps, DNS log and statistics stay on your device and are never sent to us. The App has no user accounts, no ads, no analytics and no tracking. To run the free trial and licenses, our license server receives only a one-way hashed device identifier and the details of purchases you make through Google Play. We do not sell or share personal data.</p>
+    </div>
+
+    <h2>1. How the App works</h2>
+    <p>The App uses Android's <strong>VpnService</strong> to run a local firewall on your device. It is not a VPN provider: your traffic is not routed through our servers or any remote VPN server. Your apps' traffic passes through the filter on the phone and then goes directly to its destination. We cannot see, log or modify it.</p>
+
+    <h2>2. Information that stays on your device</h2>
+    <p>To provide its features, the App stores the following only on your phone:</p>
+    <ul>
+      <li>the list of installed apps, so you can allow or block each of them;</li>
+      <li>your firewall rules, speed limits, data quotas, alerts and settings;</li>
+      <li>a DNS log: the domains your apps contacted, which app contacted them, how often and when;</li>
+      <li>traffic statistics per app and per hour for Wi-Fi and mobile data (kept for about 62 days);</li>
+      <li>traffic alert history and downloaded blocklists;</li>
+      <li>your trial and license status (in Android's encrypted storage).</li>
+    </ul>
+    <p>This information never leaves your device. You can clear the DNS log and alert history in the App, and all of it is deleted when you clear the App's data or uninstall it.</p>
+
+    <h2>3. Information sent to our license server</h2>
+    <p>The App talks to our license server (<code>api.firewallforseaman.download</code>, hosted on Cloudflare) only to manage the free trial and your license. It sends:</p>
+    <ul>
+      <li><strong>A device identifier</strong> — a one-way SHA-256 hash of the Android ID that Android assigns to this App on your phone. It is not your IMEI, phone number or advertising ID, cannot be turned back into the Android ID, and is not used by any other app. We use it to give one free trial per phone and to keep your license on the phone it belongs to.</li>
+      <li><strong>Trial dates</strong> — when your free trial started and ends.</li>
+      <li><strong>Google Play purchase details</strong> — the product you bought, Google's purchase token, the order number (GPA.…) and the purchase time. We use them only to confirm the purchase with Google, add the purchased time to your license, let you restore it on a new phone, and take it back if the purchase is refunded.</li>
+      <li><strong>License details</strong> — the plan, its end date, and which phone (and, if you link one, which Windows PC) it is active on.</li>
+      <li><strong>Windows PC link (optional)</strong> — if you activate the Windows version with your phone, the PC's name as Windows reports it and a random identifier of that PC, so you can see and remove it in the App.</li>
+    </ul>
+    <p>We do not receive your name, email address, phone number, location, contacts, list of apps, browsing data or payment details. Cloudflare processes the IP address of each connection to deliver it; our server does not store IP addresses, and Cloudflare's technical logs are kept only for a few days for security and troubleshooting.</p>
+
+    <h2>4. Purchases through Google Play</h2>
+    <p>All purchases in the App are made through <strong>Google Play's billing system</strong>. Google processes your payment and payment details under the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>. We receive from Google only the order details listed in section 3 — never your card or bank details. Plans are one-time purchases: nothing renews or charges you automatically. Refunds are handled by Google Play under its refund policies.</p>
+
+    <h2>5. Other connections the App makes</h2>
+    <ul>
+      <li><strong>DNS.</strong> DNS queries from your apps are forwarded to the DNS server of the network you are connected to; if it cannot be determined, the App uses Cloudflare's public resolver (1.1.1.1). Domains you block are answered on the device and never sent anywhere.</li>
+      <li><strong>Blocklists.</strong> When you switch on or update a blocklist, the App downloads it from its publisher — HaGeZi lists from GitHub (raw.githubusercontent.com), AdGuard lists from adguardteam.github.io, or the address you entered for a custom list. Like any download, these servers see your IP address. No other data is sent.</li>
+      <li><strong>QR code scanner.</strong> When you link a Windows PC, the App uses Google Play services' code scanner. The camera picture is processed by Google Play services on your phone; the App receives only the text of the QR code and has no camera permission itself.</li>
+      <li><strong>Links you tap.</strong> Links to our Telegram channel, this website or email open in the respective app, which handles data under its own policy.</li>
+    </ul>
+
+    <h2>6. Permissions the App uses</h2>
+    <ul>
+      <li><strong>VPN service</strong> — to run the firewall on the device (no remote VPN server is used).</li>
+      <li><strong>See all installed apps (QUERY_ALL_PACKAGES)</strong> — to list every app, including system apps, so you can allow or block its internet access. The list is used only on the device.</li>
+      <li><strong>Internet and network state</strong> — to pass traffic through and to know whether you are on Wi-Fi or mobile data.</li>
+      <li><strong>Notifications and foreground service</strong> — to show that protection is on, network speed and data quotas, and to tell you when a quota or traffic alert is reached.</li>
+      <li><strong>Start at boot</strong> — to turn protection back on after the phone restarts, if it was on.</li>
+      <li><strong>Ignore battery optimizations</strong> — only when you allow it, so Android does not stop the firewall in the background.</li>
+      <li><strong>Google Play billing</strong> — to buy plans through Google Play.</li>
+    </ul>
+
+    <h2>7. Sharing and selling</h2>
+    <p>We do not sell personal data, and we do not share it with third parties for advertising or any other purpose. The only service providers involved are Cloudflare (hosting of the license server) and Google (payments through Google Play). We may disclose information if required by law.</p>
+
+    <h2>8. Security</h2>
+    <p>All communication between the App and our license server is encrypted in transit (HTTPS/TLS). Licenses are confirmed with digitally signed tokens, and license data on the phone is kept in Android's encrypted storage.</p>
+
+    <h2>9. Retention and deletion</h2>
+    <p>Trial records are kept so that each phone gets one free trial. License and purchase records are kept while your license exists and for as long as needed for refunds, accounting and legal obligations. You can ask us at any time to delete the records about your phone or purchase: email <a href="mailto:support@firewallforseaman.download">support@firewallforseaman.download</a> with your Google Play order number (GPA.…). We delete them within 30 days; after that the license can no longer be restored or moved. Data stored on your phone is removed when you clear the App's data or uninstall it.</p>
+
+    <h2>10. Children and age</h2>
+    <p>The App is intended for adults and is not directed at children. Users under 18 may use it only with the permission of a parent or guardian, who is responsible for any purchases. We do not knowingly collect information from children under 13; if you believe a child has provided information to us, contact us and we will delete it. See <a href="age-requirements.html">Age Requirements</a>.</p>
+
+    <h2>11. Your rights</h2>
+    <p>Information the App stores on your device is under your control. For information on our license server you can ask for access, correction or deletion as described in section 9. If you are in the European Economic Area, the United Kingdom or another region with data protection laws, you have the rights those laws give you, including the right to complain to your local data protection authority.</p>
+
+    <h2>12. Changes to this policy</h2>
+    <p>If we change this policy, we will update the date at the top of this page. Material changes will also be noted in the App's release notes on Google Play.</p>
+
+    <h2>13. Contact</h2>
+    <p>DOC — developer of Firewall For Seaman.<br>Questions about privacy: <a href="mailto:support@firewallforseaman.download">support@firewallforseaman.download</a> or Telegram <a href="https://t.me/FirewallForSeaman" rel="noopener">@FirewallForSeaman</a>.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Legal">
+      <a href="privacy-google-play.html">Privacy Policy (Google Play)</a>
+      <a href="age-requirements.html">Age Requirements</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </nav>
+    <div class="contact">Support: <a href="mailto:support@firewallforseaman.download">support@firewallforseaman.download</a> · <a href="https://t.me/FirewallForSeaman" rel="noopener">Telegram @FirewallForSeaman</a></div>
+    <p class="copy">© 2026 DOC. Firewall For Seaman.</p>
+  </div>
+</footer>
+
+</body>
+</html>
