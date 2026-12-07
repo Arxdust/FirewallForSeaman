@@ -10,5 +10,17 @@
         "84:65:A4:D3:17:B8:0D:76:E7:22:B6:E4:39:8D:34:8E:35:F9:0C:06:53:B6:F1:63:24:39:9B:AD:66:18:9A:28"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.seafarerdoc.firewallforseaman.doc",
+      "sha256_cert_fingerprints": [
+        "84:65:A4:D3:17:B8:0D:76:E7:22:B6:E4:39:8D:34:8E:35:F9:0C:06:53:B6:F1:63:24:39:9B:AD:66:18:9A:28"
+      ]
+    }
   }
 ]

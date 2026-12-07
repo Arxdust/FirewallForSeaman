@@ -113,8 +113,10 @@
     var isToken = /^[A-Za-z0-9_-]{22}$/.test(t);
     var isKey = /^FFS(-[0-9A-Z]{5}){4}$/.test(k);
     // Opens the app through its own link type; without the app the browser comes back to the site.
+    // No package: the Google Play app (com.seafarerdoc.firewallforseaman.doc) and the older APK from this
+    // site (com.seafarerdoc.firewallforseaman) both answer it.
     var intent = function (param) {
-      return 'intent://a?' + param + '#Intent;scheme=firewallforseaman;package=com.seafarerdoc.firewallforseaman;' +
+      return 'intent://a?' + param + '#Intent;scheme=firewallforseaman;' +
         'S.browser_fallback_url=' + encodeURIComponent('https://firewallforseaman.download/') + ';end';
     };
     if (isPc) {
