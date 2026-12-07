@@ -44,7 +44,7 @@
       <li>your firewall rules, speed limits, data quotas, alerts and settings;</li>
       <li>a DNS log: the domains your apps contacted, which app contacted them, how often and when;</li>
       <li>traffic statistics per app and per hour for Wi-Fi and mobile data (kept for about 62 days);</li>
-      <li>traffic alert history and downloaded blocklists;</li>
+      <li>traffic alert history and downloaded blocklists (lists of malicious domains);</li>
       <li>your trial and license status (in Android's encrypted storage).</li>
     </ul>
     <p>This information never leaves your device. You can clear the DNS log and alert history in the App, and all of it is deleted when you clear the App's data or uninstall it.</p>
@@ -66,7 +66,7 @@
     <h2>5. Other connections the App makes</h2>
     <ul>
       <li><strong>DNS.</strong> DNS queries from your apps are forwarded to the DNS server of the network you are connected to; if it cannot be determined, the App uses Cloudflare's public resolver (1.1.1.1). Domains you block are answered on the device and never sent anywhere.</li>
-      <li><strong>Blocklists.</strong> When you switch on or update a blocklist, the App downloads it from its publisher — HaGeZi lists from GitHub (raw.githubusercontent.com), AdGuard lists from adguardteam.github.io, or the address you entered for a custom list. Like any download, these servers see your IP address. No other data is sent.</li>
+      <li><strong>Blocklists.</strong> When you switch on or update a blocklist, the App downloads it from its publisher — HaGeZi lists from GitHub (raw.githubusercontent.com) — or from the address you entered for a custom list. Like any download, these servers see your IP address. No other data is sent.</li>
       <li><strong>QR code scanner.</strong> When you link a Windows PC, the App uses Google Play services' code scanner. The camera picture is processed by Google Play services on your phone; the App receives only the text of the QR code and has no camera permission itself.</li>
       <li><strong>Links you tap.</strong> Links to our Telegram channel, this website or email open in the respective app, which handles data under its own policy.</li>
     </ul>
