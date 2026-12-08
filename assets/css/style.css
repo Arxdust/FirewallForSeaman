@@ -95,14 +95,16 @@ p { margin: 0; }
 .store-soon span { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.1; font-size: 18px; }
 .store-soon small { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.75; }
 .store-soon svg { width: 22px; height: 22px; }
-/* The window is 86% wide on the right; the phone (30%) covers exactly its sidebar. */
-.hero-shots { position: relative; width: 100%; max-width: 600px; margin: 0 auto; aspect-ratio: 6 / 5; }
-.hero-shots .window { position: absolute; top: 0; right: 0; width: 86%; }
+/* The window (88% wide) sits behind on the left; the phone (40%) stands in front on the right,
+   over the window's right-hand columns. The box is as tall as the phone. */
+.hero-shots { position: relative; width: 100%; max-width: 600px; margin: 0 auto; aspect-ratio: 600 / 525; }
+.hero-shots .window { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 88%; }
+.hero-shots .window:hover { transform: translateY(calc(-50% - 2px)); }
 .hero-shots .phone {
-  position: absolute; left: 0; bottom: 0; z-index: 2; width: 30%; max-width: none;
-  padding: 5px; border-radius: 24px;
+  position: absolute; right: 0; top: 0; z-index: 2; width: 40%; max-width: none;
+  padding: 7px; border-radius: 32px;
 }
-.hero-shots .phone img { border-radius: 19px; }
+.hero-shots .phone img { border-radius: 25px; }
 .hero-shots .win-bar { height: 24px; padding-left: 10px; font-size: 11px; }
 .hero-shots .win-bar i { width: 32px; font-size: 10px; }
 /* Two columns: the window may run into the empty margin right of the page column, up to 640px. */
@@ -110,6 +112,8 @@ p { margin: 0; }
   .hero-shots { margin: 0; width: min(640px, calc(100% + max(0px, (100vw - 1160px) / 2))); max-width: none; }
 }
 @media (max-width: 520px) {
+  .hero-shots .phone { padding: 5px; border-radius: 22px; }
+  .hero-shots .phone img { border-radius: 17px; }
   .hero-shots .win-bar { height: 18px; padding-left: 8px; font-size: 9px; }
   .hero-shots .win-bar i { width: 24px; font-size: 8px; }
 }
