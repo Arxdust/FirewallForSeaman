@@ -33,7 +33,7 @@
     <nav class="nav" aria-label="Main">
       <a href="#features" data-i18n="nav.features">Features</a>
       <a href="#video" data-i18n="nav.video">Video</a>
-      <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
+      <a href="#windows" data-i18n="nav.windows">Windows</a>
       <a href="#faq" data-i18n="nav.faq">FAQ</a>
     </nav>
     <label class="lang" title="Language">
@@ -47,7 +47,7 @@
         <option value="sw">Kiswahili</option>
       </select>
     </label>
-    <a class="btn btn-primary" href="https://github.com/Arxdust/FirewallForSeaman-Releases/releases/latest" data-i18n="nav.download">Download</a>
+    <a class="btn btn-primary" href="https://t.me/FirewallForSeaman" rel="noopener" data-i18n="nav.notify">Get notified</a>
   </div>
 </header>
 
@@ -61,23 +61,15 @@
         <h1 data-i18n="hero.title">Stop apps eating your <span class="grad-text">data at sea</span></h1>
         <p class="lead" data-i18n="hero.lead">Decide which apps may use Wi-Fi or mobile data, how fast and how much. Block malicious sites, see where every megabyte goes, and keep expensive ship internet for what matters.</p>
         <div class="ctas">
-          <a class="btn btn-primary btn-lg" href="https://github.com/Arxdust/FirewallForSeaman-Releases/releases/latest">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
-            <span data-i18n="hero.download">Download for Android</span>
+          <!-- In closed testing on Google Play: the badge leads to the Telegram channel, where the launch is announced. -->
+          <a class="btn btn-primary btn-lg store-soon" href="https://t.me/FirewallForSeaman" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg>
+            <span data-i18n="hero.play"><small>Coming soon to</small>Google Play</span>
           </a>
-          <a class="btn btn-lg" href="#pricing" data-i18n="hero.pricing">See pricing</a>
+          <a class="btn btn-lg" href="#windows"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span data-i18n="hero.windows">Windows — coming soon</span></a>
         </div>
-        <ul class="platforms">
-          <li class="platform ready">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
-            <span data-i18n="hero.android">Android — available now</span>
-          </li>
-          <li class="platform soon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-            <span data-i18n="hero.windows">Windows — coming soon</span>
-          </li>
-        </ul>
         <p class="note" data-i18n="hero.note">5-day free trial · No root · No account · Android 7.0+</p>
+        <p class="follow" data-i18n="hero.follow">The app is in final testing on Google Play. Follow <a href="https://t.me/FirewallForSeaman" rel="noopener">@FirewallForSeaman</a> on Telegram to hear the day it comes out.</p>
       </div>
       <div class="hero-shots">
         <div class="phone"><img src="assets/img/screens/firewall.jpg" alt="Firewall screen: apps allowed or blocked on Wi-Fi and mobile data" width="720" height="1600"></div>
@@ -153,6 +145,11 @@
           <p data-i18n="f3.text">Give an app or the whole phone a quota per day, per month or once — on Wi-Fi, mobile or both. When it's used up, the app is blocked and you get a notification.</p>
         </div>
         <div class="card feature">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 003.4 0"/></svg></div>
+          <h3 data-i18n="fa.title">Traffic alerts</h3>
+          <p data-i18n="fa.text">Get a notification when an app suddenly pulls a lot of data, and block it on the spot if you want. The history shows which app, when and how much.</p>
+        </div>
+        <div class="card feature">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div>
           <h3 data-i18n="f4.title">DNS Block</h3>
           <p data-i18n="f4.text">See every domain each app contacts and block any of them with a switch.</p>
@@ -175,12 +172,7 @@
         <div class="card feature">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M8 10h8M5 15a7 7 0 0014 0"/></svg></div>
           <h3 data-i18n="f8.title">Made for life on board</h3>
-          <p data-i18n="f8.text">Works offline, starts again after a reboot and warns you when battery saving could pause protection.</p>
-        </div>
-        <div class="card feature">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div>
-          <h3 data-i18n="f9.title">Easy to read</h3>
-          <p data-i18n="f9.text">Clean dark interface with adjustable text size and spacing, so long app names and small screens are never a problem.</p>
+          <p data-i18n="f8.text">Works offline, starts again after a reboot and warns you when battery saving could pause protection. Text size and spacing are adjustable.</p>
         </div>
       </div>
     </div>
@@ -199,93 +191,26 @@
         <figure><div class="phone"><img src="assets/img/screens/blocklists.jpg" alt="Blocklists: HaGeZi security lists" width="720" height="1600" loading="lazy"></div><figcaption data-i18n="shots.s3"><b>Blocklists</b>Malware, phishing and scams</figcaption></figure>
         <figure><div class="phone"><img src="assets/img/screens/speed-apps.jpg" alt="Speed limit per app" width="720" height="1600" loading="lazy"></div><figcaption data-i18n="shots.s4"><b>Speed limits</b>Whole phone or per app</figcaption></figure>
         <figure><div class="phone"><img src="assets/img/screens/quota-total.jpg" alt="Data quota for the whole phone" width="720" height="1600" loading="lazy"></div><figcaption data-i18n="shots.s5"><b>Data quotas</b>Stop before the pack runs out</figcaption></figure>
+        <figure><div class="phone"><img src="assets/img/screens/alerts.jpg" alt="Alerts: apps that suddenly used a lot of data" width="720" height="1600" loading="lazy"></div><figcaption data-i18n="shots.s7"><b>Alerts</b>Know when an app eats your data</figcaption></figure>
         <figure><div class="phone"><img src="assets/img/screens/stats.jpg" alt="Statistics by hour and by app" width="720" height="1600" loading="lazy"></div><figcaption data-i18n="shots.s6"><b>Statistics</b>Where every megabyte goes</figcaption></figure>
       </div>
     </div>
   </section>
 
-  <!-- ============================================================ pricing -->
-  <section id="pricing">
+  <!-- ============================================================ windows -->
+  <section id="windows">
     <div class="wrap">
-      <div class="section-head center">
-        <h2 data-i18n="pricing.title">Simple pricing</h2>
-        <p data-i18n="pricing.text">Start with a 5-day free trial — no payment details needed. Then pick the period that fits your contract. Every plan includes every feature.</p>
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="win.eyebrow">Coming soon</span>
+        <h2 data-i18n="win.title">Firewall For Seaman for Windows</h2>
+        <p data-i18n="win.text">The same control for your laptop: block programs and Windows services, limit speed, set data quotas, get traffic alerts and see where every megabyte goes. One license covers your phone and one Windows PC, and the PC gets its own 5-day free trial.</p>
       </div>
-
-      <div class="pricing">
-        <div class="card plan">
-          <h3 data-i18n="plan.1m">1 month</h3>
-          <div class="price" data-plan="1m" data-show="price">$3.99</div>
-          <div class="per" data-i18n="plan.oneTime">one-time payment</div>
-          <ul><li data-i18n="plan.allFeatures">All features</li><li data-i18n="plan.noRenewal">No auto-renewal</li></ul>
-          <a class="btn" href="https://github.com/Arxdust/FirewallForSeaman-Releases/releases/latest" data-i18n="plan.start">Start free trial</a>
-        </div>
-        <div class="card plan">
-          <h3 data-i18n="plan.4m">4 months</h3>
-          <div class="price" data-plan="4m" data-show="price">$7.99</div>
-          <div class="per" data-plan="4m" data-show="per">$2.00 / month</div>
-          <ul><li data-i18n="plan.allFeatures">All features</li><li data-i18n="plan.noRenewal">No auto-renewal</li></ul>
-          <a class="btn" href="https://github.com/Arxdust/FirewallForSeaman-Releases/releases/latest" data-i18n="plan.start">Start free trial</a>
-        </div>
-        <div class="card plan featured">
-          <span class="badge alt" data-i18n="plan.forContract">For a contract</span>
-          <h3 data-i18n="plan.6m">6 months</h3>
-          <div class="price" data-plan="6m" data-show="price">$9.99</div>
-          <div class="per" data-plan="6m" data-show="per">$1.67 / month</div>
-          <ul><li data-i18n="plan.allFeatures">All features</li><li data-i18n="plan.noRenewal">No auto-renewal</li></ul>
-          <a class="btn" href="https://github.com/Arxdust/FirewallForSeaman-Releases/releases/latest" data-i18n="plan.start">Start free trial</a>
-        </div>
-        <div class="card plan featured">
-          <span class="badge" data-i18n="plan.bestValue">Best value</span>
-          <h3 data-i18n="plan.12m">12 months</h3>
-          <div class="price" data-plan="12m" data-show="price">$14.99</div>
-          <div class="per" data-plan="12m" data-show="per">$1.25 / month</div>
-          <ul><li data-i18n="plan.allFeatures">All features</li><li data-i18n="plan.noRenewal">No auto-renewal</li></ul>
-          <a class="btn btn-primary" href="https://github.com/Arxdust/FirewallForSeaman-Releases/releases/latest" data-i18n="plan.start">Start free trial</a>
-        </div>
-        <div class="card plan">
-          <h3 data-i18n="plan.lifetime">Lifetime</h3>
-          <div class="price" data-plan="lifetime" data-show="price">$24.99</div>
-          <div class="per" data-i18n="plan.forever">pay once, use forever</div>
-          <ul><li data-i18n="plan.allFeatures">All features</li><li data-i18n="plan.futureUpdates">All future updates</li></ul>
-          <a class="btn" href="https://github.com/Arxdust/FirewallForSeaman-Releases/releases/latest" data-i18n="plan.start">Start free trial</a>
-        </div>
+      <div class="win-shots">
+        <figure><a class="window" href="assets/img/windows/firewall.jpg"><span class="win-bar" aria-hidden="true"><span>Firewall For Seaman</span><i>&#x2014;</i><i>&#x25A2;</i><i>&#x2715;</i></span><img src="assets/img/windows/firewall.jpg" alt="Windows Firewall screen: programs and Windows services with live speed, today’s traffic and a block button" width="1120" height="740" loading="lazy"></a><figcaption data-i18n="win.s1"><b>Firewall</b>Every program and Windows service, blocked in one click</figcaption></figure>
+        <figure><a class="window" href="assets/img/windows/alerts.jpg"><span class="win-bar" aria-hidden="true"><span>Firewall For Seaman</span><i>&#x2014;</i><i>&#x25A2;</i><i>&#x2715;</i></span><img src="assets/img/windows/alerts.jpg" alt="Windows Alerts screen: programs that used the network too fast, one of them blocked" width="1120" height="740" loading="lazy"></a><figcaption data-i18n="win.s2"><b>Alerts</b>A program pulls too much? You’ll know, and it can be cut off</figcaption></figure>
+        <figure><a class="window" href="assets/img/windows/statistics.jpg"><span class="win-bar" aria-hidden="true"><span>Firewall For Seaman</span><i>&#x2014;</i><i>&#x25A2;</i><i>&#x2715;</i></span><img src="assets/img/windows/statistics.jpg" alt="Windows Statistics screen: traffic by hour and by program" width="1120" height="740" loading="lazy"></a><figcaption data-i18n="win.s3"><b>Statistics</b>Traffic by hour and by program</figcaption></figure>
+        <figure><a class="window" href="assets/img/windows/quota.jpg"><span class="win-bar" aria-hidden="true"><span>Firewall For Seaman</span><i>&#x2014;</i><i>&#x25A2;</i><i>&#x2715;</i></span><img src="assets/img/windows/quota.jpg" alt="Windows Quota screen: a monthly data quota for the whole computer" width="1120" height="740" loading="lazy"></a><figcaption data-i18n="win.s4"><b>Data quota</b>A monthly limit for the whole computer</figcaption></figure>
       </div>
-
-      <div class="table-wrap">
-        <table class="price-table">
-          <caption class="fine" style="caption-side: bottom; text-align: left;" data-i18n="table.caption">Prices in US dollars. Local taxes (such as VAT or GST) are calculated at checkout based on your country.</caption>
-          <thead>
-            <tr><th scope="col" data-i18n="table.plan">Plan</th><th scope="col" data-i18n="table.price">Price</th><th scope="col" data-i18n="table.access">Access</th><th scope="col" data-i18n="table.perMonth">Per month</th><th scope="col" data-i18n="table.renewal">Renewal</th></tr>
-          </thead>
-          <tbody>
-            <tr><td data-i18n="table.trial">Free trial</td><td class="num">$0</td><td data-i18n="table.days5">5 days</td><td class="num">—</td><td data-i18n="table.noDetails">No payment details needed</td></tr>
-            <tr><td data-i18n="plan.1m">1 month</td><td class="num" data-plan="1m" data-show="price">$3.99</td><td data-i18n="plan.1m">1 month</td><td class="num" data-plan="1m" data-show="month">$3.99</td><td data-i18n="table.noRenew">One-time, does not renew</td></tr>
-            <tr><td data-i18n="plan.4m">4 months</td><td class="num" data-plan="4m" data-show="price">$7.99</td><td data-i18n="plan.4m">4 months</td><td class="num" data-plan="4m" data-show="month">$2.00</td><td data-i18n="table.noRenew">One-time, does not renew</td></tr>
-            <tr><td data-i18n="plan.6m">6 months</td><td class="num" data-plan="6m" data-show="price">$9.99</td><td data-i18n="plan.6m">6 months</td><td class="num" data-plan="6m" data-show="month">$1.67</td><td data-i18n="table.noRenew">One-time, does not renew</td></tr>
-            <tr><td data-i18n="plan.12m">12 months</td><td class="num" data-plan="12m" data-show="price">$14.99</td><td data-i18n="plan.12m">12 months</td><td class="num" data-plan="12m" data-show="month">$1.25</td><td data-i18n="table.noRenew">One-time, does not renew</td></tr>
-            <tr><td data-i18n="plan.lifetime">Lifetime</td><td class="num" data-plan="lifetime" data-show="price">$24.99</td><td data-i18n="table.forever">Forever</td><td class="num">—</td><td data-i18n="table.oneTime">One-time</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- Payment methods switched on in the live Paddle account (monochrome marks: simple-icons, CC0). -->
-      <div class="pay">
-        <div class="pay-head">
-          <h3 data-i18n="pay.title">Pay your way</h3>
-          <p data-i18n="pay.text">Cards, PayPal and mobile wallets. Paddle shows the methods available in your country.</p>
-        </div>
-        <ul class="pay-list">
-          <li><img src="https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/visa.svg" alt="" width="22" height="22" loading="lazy">Visa</li>
-          <li><img src="https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/mastercard.svg" alt="" width="22" height="22" loading="lazy">Mastercard</li>
-          <li><img src="https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/americanexpress.svg" alt="" width="22" height="22" loading="lazy">American Express</li>
-          <li><img src="https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/paypal.svg" alt="" width="22" height="22" loading="lazy">PayPal</li>
-          <li><img src="https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/applepay.svg" alt="" width="22" height="22" loading="lazy">Apple Pay</li>
-          <li><img src="https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/googlepay.svg" alt="" width="22" height="22" loading="lazy">Google Pay</li>
-          <li><img src="https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/samsungpay.svg" alt="" width="22" height="22" loading="lazy">Samsung Pay</li>
-        </ul>
-      </div>
-      <p class="fine" data-i18n="pricing.fine">Payments are processed by <a href="https://www.paddle.com" rel="noopener">Paddle.com</a>, our Merchant of Record, which handles billing, invoices and refunds. You can get a full refund within 14 days of purchase — see the <a href="refund.html">Refund Policy</a>.</p>
     </div>
   </section>
 
@@ -299,9 +224,9 @@
         <details><summary data-i18n="faq.q3">Can I use it together with another VPN?</summary><p data-i18n="faq.a3">Android allows only one VPN app to be active at a time, so Firewall For Seaman can't run at the same time as another VPN.</p></details>
         <details><summary data-i18n="faq.q4">Which devices are supported?</summary><p data-i18n="faq.a4">Android 7.0 or newer. A Windows version is coming soon. iPhone is not supported yet.</p></details>
         <details><summary data-i18n="faq.q5">Will the numbers match my ship's data meter?</summary><p data-i18n="faq.a5">Usage is measured on your phone, so it can differ slightly from the provider's meter. Set quotas with a small safety margin.</p></details>
-        <details><summary data-i18n="faq.q6">How does the free trial work?</summary><p data-i18n="faq.a6">You get all features for 5 days without entering payment details. After that, choose a plan to keep protection on.</p></details>
-        <details><summary data-i18n="faq.q7">How do I get a refund?</summary><p data-i18n="faq.a7">Contact support within 14 days of purchase and you'll get a full refund. Details are in the <a href="refund.html">Refund Policy</a>.</p></details>
-        <details><summary data-i18n="faq.q8">I changed phones. How do I move my purchase?</summary><p data-i18n="faq.a8">A license works on one phone at a time. On the old phone open Settings → License → Move to a new phone: it shows a QR code. Install the app on the new phone and scan the code with its camera — the license moves over in a few seconds, no typing. Lost the old phone? On the new one open Settings → License → Restore purchase and enter the email you paid with and the order number from Paddle's receipt.</p></details>
+        <details><summary data-i18n="faq.q6">How does the free trial work?</summary><p data-i18n="faq.a6">You get all features for 5 days without entering payment details. After that, choose a plan in the app to keep protection on: one-time purchases through Google Play, no subscription.</p></details>
+        <details><summary data-i18n="faq.q7">How do I get a refund?</summary><p data-i18n="faq.a7">Purchases go through Google Play, so you can ask Google Play for a refund shortly after buying. Within 14 days of purchase you can also write to support with your Google Play order number (GPA.…) and we'll refund it. Details are in the <a href="terms-google-play.html">Terms of Service</a>.</p></details>
+        <details><summary data-i18n="faq.q8">I changed phones. How do I move my purchase?</summary><p data-i18n="faq.a8">A license works on one phone at a time. On the old phone open Settings → License → Move to a new phone: it shows a QR code. Install the app on the new phone and scan the code with its camera — the license moves over in a few seconds, no typing. Lost the old phone? On the new one open Settings → License → Enter a code and type the order number from your Google Play receipt (GPA.…).</p></details>
       </div>
     </div>
   </section>
@@ -311,8 +236,8 @@
     <div class="wrap">
       <div class="card">
         <h2 data-i18n="cta.title">Keep your data pack for what matters</h2>
-        <p data-i18n="cta.text">Install Firewall For Seaman and try every feature free for 5 days.</p>
-        <a class="btn btn-primary btn-lg" href="https://github.com/Arxdust/FirewallForSeaman-Releases/releases/latest" data-i18n="hero.download">Download for Android</a>
+        <p data-i18n="cta.text">Firewall For Seaman is coming to Google Play. Follow our Telegram channel to hear the day it comes out, then try every feature free for 5 days.</p>
+        <a class="btn btn-primary btn-lg" href="https://t.me/FirewallForSeaman" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span data-i18n="cta.follow">Follow on Telegram</span></a>
       </div>
     </div>
   </section>
@@ -322,17 +247,15 @@
 <footer class="site-footer">
   <div class="wrap">
     <nav aria-label="Legal">
-      <a href="terms.html" data-i18n="footer.terms">Terms of Service</a>
-      <a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
-      <a href="refund.html" data-i18n="footer.refund">Refund Policy</a>
+      <a href="terms-google-play.html" data-i18n="footer.terms">Terms of Service</a>
+      <a href="privacy-google-play.html" data-i18n="footer.privacy">Privacy Policy</a>
       <span class="legal-lang" data-i18n="footer.legalLang"></span>
     </nav>
     <div class="contact"><span data-i18n="footer.support">Support:</span> <a href="mailto:support@firewallforseaman.download">support@firewallforseaman.download</a> · <a href="https://t.me/FirewallForSeaman" rel="noopener">Telegram @FirewallForSeaman</a></div>
-    <p class="copy" data-i18n="footer.copy">© 2026 DOC. Firewall For Seaman. Android is a trademark of Google LLC and Windows is a trademark of Microsoft Corporation. App names in screenshots and payment marks belong to their owners.</p>
+    <p class="copy" data-i18n="footer.copy">© 2026 DOC. Firewall For Seaman. Android and Google Play are trademarks of Google LLC, and Windows is a trademark of Microsoft Corporation. App names in screenshots belong to their owners.</p>
   </div>
 </footer>
 
 <script src="assets/i18n.js"></script>
-<script src="assets/prices.js" defer></script>
 </body>
 </html>

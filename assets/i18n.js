@@ -5,7 +5,7 @@
 (function () {
   var LANGS = ['en', 'ru', 'uk', 'fil', 'el', 'sw'];
   var VIDEOS = { en: 'en', ru: 'ru', uk: 'uk', fil: 'fil', el: 'el' }; // no Swahili video: English one
-  var EXTRA_EN = { 'price.perMonth': '/ month' }; // strings used by scripts, not in the page
+  var EXTRA_EN = {}; // strings used by scripts, not in the page (none at the moment)
   var KEY = 'ffs_lang';
   var root = document.documentElement;
   var originals = null; // English: element → original content
