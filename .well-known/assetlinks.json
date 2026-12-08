@@ -19,7 +19,10 @@
       "namespace": "android_app",
       "package_name": "com.seafarerdoc.firewallforseaman.doc",
       "sha256_cert_fingerprints": [
-        "84:65:A4:D3:17:B8:0D:76:E7:22:B6:E4:39:8D:34:8E:35:F9:0C:06:53:B6:F1:63:24:39:9B:AD:66:18:9A:28"
+        "84:65:A4:D3:17:B8:0D:76:E7:22:B6:E4:39:8D:34:8E:35:F9:0C:06:53:B6:F1:63:24:39:9B:AD:66:18:9A:28",
+        "8F:35:65:37:C4:C0:22:46:2D:2F:B1:25:66:7A:89:20:3A:73:AC:8A:6D:B7:13:26:BF:F1:A1:C5:4A:3A:E1:D5",
+        "FE:50:6A:B2:DF:79:05:08:A9:C4:2A:C8:50:95:CA:F8:C1:D0:C6:FF:48:94:B2:12:F7:9E:DB:EA:CC:7D:64:7A",
+        "DC:F2:6F:53:AB:D5:3B:A2:2D:47:A9:CA:46:79:39:65:7A:74:EB:2D:A0:53:DB:5D:CB:8C:C0:4F:D9:35:13:2A"
       ]
     }
   }
